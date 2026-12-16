@@ -1,10 +1,10 @@
 const http = require("http");
 
 const PORT = process.env.PORT || 10000;
-const API_KEY = process.env.API_KEY;
+const API_KEY = 3f523f447f77a0a78238d7ef33a9a26049f369652f30ffddb04aba02b318d0bf;
 
 if (!API_KEY) {
-    throw new Error("3f523f447f77a0a78238d7ef33a9a26049f369652f30ffddb04aba02b318d0bf");
+    throw new Error("MISSING A API KEY!");
 }
 
 let trackingData = null;
