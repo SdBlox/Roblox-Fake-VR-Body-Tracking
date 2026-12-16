@@ -4,7 +4,7 @@ const PORT = process.env.PORT || 10000;
 const API_KEY = process.env.API_KEY;
 
 if (!API_KEY) {
-    throw new Error("MISSING A API KEY!");
+    throw new Error("MISSING A API KEY! OOF!");
 }
 
 let trackingData = null;
