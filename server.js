@@ -1,13 +1,16 @@
 const http = require("http");
 
-const PORT = 3000;
-const API_KEY = "change-this-to-a-private-key";
+const PORT = process.env.PORT || 3000;
+const API_KEY = process.env.API_KEY;
+
+if (!API_KEY) {
+    throw new Error("Missing API_KEY environment variable!");
+}
 
 let trackingData = null;
 
 const server = http.createServer((req, res) => {
     res.setHeader("Content-Type", "application/json");
-    res.setHeader("Access-Control-Allow-Origin", "*");
 
     // Authentication
     if (req.headers["x-api-key"] !== API_KEY) {
@@ -25,6 +28,10 @@ const server = http.createServer((req, res) => {
             body += chunk;
 
             if (body.length > 10000) {
+                res.writeHead(413);
+                res.end(JSON.stringify({
+                    error: "Payload too large"
+                }));
                 req.destroy();
             }
         });
@@ -64,6 +71,6 @@ const server = http.createServer((req, res) => {
     }));
 });
 
-server.listen(PORT, "127.0.0.1", () => {
+server.listen(PORT, "0.0.0.0", () => {
     console.log(`SD BodyTrack Relay running on port ${PORT}`);
 });
